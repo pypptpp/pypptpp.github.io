@@ -14,7 +14,13 @@
 (function () {
   var p = location.pathname.replace(/^\/thai-fund-nav/, "");
   var to = /^\/en(\.html)?\/?$/.test(p) ? "/en" : "/";
-  location.replace("https://fundfig.com" + to + location.search + location.hash);
+  // Tell fundfig.com this visit came through the old address, and from where (Facebook, Google…),
+  // since the hop through this page hides it. fundfig.com reads these and removes them from the address.
+  var q = location.search ? location.search + "&" : "?";
+  q += "via=old";
+  var r = document.referrer;
+  if (r && !/^https?:\/\/pypptpp\.github\.io\//.test(r)) q += "&ref=" + encodeURIComponent(r);
+  location.replace("https://fundfig.com" + to + q + location.hash);
 })();
 </script>
 <style>
