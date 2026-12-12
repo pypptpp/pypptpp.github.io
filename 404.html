@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FundFig ย้ายไปที่ fundfig.com</title>
+<link rel="canonical" href="https://fundfig.com/">
+<script>
+/* Old address pypptpp.github.io/thai-fund-nav/... → fundfig.com, keeping the page and the #part.
+   /thai-fund-nav/           → https://fundfig.com/
+   /thai-fund-nav/en.html    → https://fundfig.com/en
+   anything else             → https://fundfig.com/   (the move helper at /move/ is its own site and is not affected) */
+(function () {
+  var p = location.pathname.replace(/^\/thai-fund-nav/, "");
+  var to = /^\/en(\.html)?\/?$/.test(p) ? "/en" : "/";
+  location.replace("https://fundfig.com" + to + location.search + location.hash);
+})();
+</script>
+<style>
+  body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f8f7;color:#16302a;display:grid;place-items:center;min-height:100vh;padding:0 16px;text-align:center}
+  a{color:#0f6b55;font-weight:600}
+  @media (prefers-color-scheme:dark){body{background:#101815;color:#e8f0ec}a{color:#6fd3b3}}
+</style>
+</head>
+<body>
+<main>
+  <p>FundFig ย้ายไปที่ <a href="https://fundfig.com/">fundfig.com</a> แล้ว</p>
+  <p>FundFig has moved to <a href="https://fundfig.com/">fundfig.com</a></p>
+</main>
+</body>
+</html>
